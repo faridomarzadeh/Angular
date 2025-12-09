@@ -1,0 +1,24 @@
+<p>
+  <a href="#/">Back to search</a>
+</p>
+
+Forecast for {{city}}
+
+<hr />
+Forecasts: <a href="#/forecast/2" ng-class="{'bg-primary': ctn == 2}">2</a> |
+<a href="#/forecast/5" ng-class="{'bg-primary': ctn == 5}">5</a> |
+<a href="#/forecast/7" ng-class="{'bg-primary': ctn == 7}">7</a>
+<hr />
+<div ng-repeat="weather in weatherResult.list">
+  <div class="row">
+    <div class="col-md-12">
+      <weather-temperature
+        weather-object="weather"
+        convert-to-fahrenheit="convertToFahrenheit(kdeg)"
+        convert-to-date="convertToDate(dt)"
+        date-format="MMM d, y 'at' h:mma"
+      >
+      </weather-temperature>
+    </div>
+  </div>
+</div>
